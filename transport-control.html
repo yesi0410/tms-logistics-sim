@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TMS 运输网络可视化中心</title>
+<style>
+:root{--ink:#20313a;--muted:#607681;--line:#dbe4e8;--paper:#f4f8fa;--card:#fff;--teal:#147f78;--orange:#e95f2b;--blue:#2879b8;--gold:#bd811a;--red:#c33f28;--shadow:0 12px 32px #263b4a12}*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#edf5f5,#f8f6f0 55%,#eef3f8);color:var(--ink);font:14px/1.55 "Microsoft YaHei",system-ui,sans-serif}button,select{font:inherit;color:inherit}button{cursor:pointer}.shell{max-width:1500px;margin:auto;padding:22px}.top{display:flex;align-items:center;gap:14px;margin-bottom:16px}.logo{width:44px;height:44px;border-radius:13px;background:var(--orange);color:white;display:grid;place-items:center;font-weight:900;box-shadow:4px 4px 0 #20313a}.top h1{font-size:20px;margin:0}.top p{margin:2px 0 0;color:var(--muted);font-size:12px}.top .spacer{flex:1}.pill{border:1px solid #cbd9df;border-radius:99px;background:white;padding:7px 12px;font-size:12px}.pill b{color:var(--teal)}.hero{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px 19px;box-shadow:var(--shadow);display:flex;gap:16px;align-items:end;flex-wrap:wrap;margin-bottom:14px}.field{display:grid;gap:5px;min-width:160px}.field label{font-size:11px;color:var(--muted);font-weight:700}.field select{background:#fbfdfe;border:1px solid var(--line);border-radius:9px;padding:9px 34px 9px 11px}.route-title{font-size:13px;color:var(--muted);margin-right:auto}.route-title strong{font-size:19px;color:var(--ink)}.btn{border:1px solid #c7d4da;background:#fff;border-radius:9px;padding:9px 13px;font-weight:700}.btn:hover{border-color:var(--teal)}.btn.pri{background:var(--orange);border-color:#b4431d;color:#fff;box-shadow:0 3px 0 #8e361b}.btn.pri:active{transform:translateY(2px);box-shadow:none}.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(310px,.8fr);gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}.card-hd{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:9px}.card-hd h2{font-size:14px;margin:0}.card-hd small{color:var(--muted);font-size:11px}.card-hd .spacer{flex:1}.map-wrap{padding:10px;background:#f2f7f8}.route-map{width:100%;height:auto;min-height:360px;display:block;border-radius:12px;background:linear-gradient(180deg,#edf6f7,#f8faf8)}.node{fill:#fff;stroke:#587482;stroke-width:2}.node.major{fill:#e2f4ef;stroke:var(--teal);stroke-width:3}.node.airport{fill:#fff1e9;stroke:var(--orange);stroke-width:2.4}.node.train{fill:#fff8df;stroke:#b18320;stroke-width:2.4}.city{font-size:13px;font-weight:800;fill:#20313a}.sub{font-size:10px;fill:#687d86}.leg{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.road{stroke:#237f79}.air{stroke:#e95f2b;stroke-dasharray:11 7}.rail{stroke:#bd811a;stroke-dasharray:3 5}.sea{stroke:#2879b8;stroke-dasharray:8 7}.truck-dot{fill:#e95f2b;stroke:white;stroke-width:2}.agv-dot{fill:#2879b8;stroke:white;stroke-width:2}.legend{display:flex;gap:13px;flex-wrap:wrap;padding:9px 14px;color:var(--muted);font-size:11px}.legend i{display:inline-block;width:17px;border-top:3px solid;margin-right:5px;vertical-align:middle}.journeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px}.journey{border:1.5px solid var(--line);border-radius:12px;padding:12px;text-align:left;background:#fff;transition:.15s}.journey:hover{transform:translateY(-2px);border-color:#83bcb6}.journey.on{border-color:var(--teal);background:#eff9f7;box-shadow:0 0 0 2px #147f7815}.journey b{display:block;font-size:13px}.journey .meta{font-size:11px;color:var(--muted);margin-top:5px}.journey .price{font:700 15px ui-monospace,monospace;color:var(--teal);margin-top:8px}.journey .recommend{font-size:10px;color:#987018;font-weight:700}.side{display:flex;flex-direction:column;gap:14px}.info{padding:14px 15px}.info h3{margin:0 0 10px;font-size:14px}.kv{display:grid;grid-template-columns:1fr auto;gap:8px;border-bottom:1px dashed #e6ecef;padding:6px 0;font-size:12px}.kv span{color:var(--muted)}.kv b{text-align:right}.status{border-radius:99px;padding:3px 8px;font-size:10px;font-weight:800;background:#e8f5ed;color:#348347}.status.run{background:#e2f0fb;color:#2573a9}.status.rest{background:#f0f2f3;color:#697b84}.notice{font-size:11px;line-height:1.75;color:#657b84;background:#f2f7f8;border-radius:9px;padding:10px;margin-top:10px}.warning{background:#fff6e3;color:#86620f}.vehicle-list{display:grid;gap:8px}.vehicle{border:1px solid var(--line);border-radius:11px;padding:10px;display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center}.vehicle-icon{width:42px;height:38px;border-radius:9px;background:#eef5f7;display:grid;place-items:center;font-size:22px}.vehicle b{font-size:12px;display:block}.vehicle small{color:var(--muted);font-size:10px}.vehicle button{padding:5px 8px;border-radius:7px;background:#fff;border:1px solid var(--line);font-size:10px;font-weight:700}.worker{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed #e6ecef}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#eaf3f5}.worker b{font-size:11px}.worker small{display:block;color:var(--muted);font-size:10px}.health{margin-left:auto;font-size:10px;font-weight:700;color:var(--teal)}.expansion{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:13px}.expand-card{border:1px solid var(--line);border-radius:11px;padding:11px;background:#fcfdfd}.expand-card .emoji{font-size:20px}.expand-card b{display:block;font-size:12px;margin:3px 0}.expand-card p{font-size:10px;color:var(--muted);margin:0}.expand-card .tag{display:inline-block;margin-top:7px;padding:2px 6px;border-radius:99px;background:#eff4f5;font-size:9px;color:#5d737d}.lower{margin-top:14px}.steps{padding:14px 17px;display:flex;gap:0;overflow:auto}.step{flex:1;min-width:130px;position:relative;padding-right:15px}.step:not(:last-child):after{content:"";position:absolute;left:25px;right:5px;top:15px;border-top:2px dashed #afc1c8}.step .bubble{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#e5f3f0;color:var(--teal);font-weight:900;border:2px solid white;box-shadow:0 0 0 1px #bdd4d2}.step b{display:block;margin-top:8px;font-size:11px}.step small{color:var(--muted);font-size:10px}.footnote{padding:0 15px 13px;color:#74858d;font-size:10px}.toast{position:fixed;right:20px;bottom:18px;background:#20313a;color:white;padding:11px 15px;border-radius:10px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:none}.hidden{display:none!important}@media(max-width:980px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.journeys{grid-template-columns:1fr}.route-map{min-height:260px}}@media(max-width:600px){.shell{padding:12px}.top{align-items:flex-start}.top .pill{display:none}.side{grid-template-columns:1fr}.hero{align-items:stretch}.route-title{width:100%}.field{flex:1}.expansion{grid-template-columns:1fr}.steps{padding-left:12px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="logo">TMS</div><div><h1>运输网络可视化中心</h1><p>运力、线路与多式联运 · 教学模拟沙盘</p></div><div class="spacer"></div>
+    <span class="pill">数据连接 <b id="dataState">模拟样例</b></span>
+    <a class="btn" href="./tms-3d-full%20(3).html" style="text-decoration:none">返回经营系统</a>
+  </header>
+  <section class="hero">
+    <div class="route-title">当前运输任务<br><strong id="routeName">河北保定 → 江苏无锡</strong></div>
+    <div class="field"><label for="from">起点</label><select id="from"><option value="BDS">河北·保定</option><option value="BJS">北京</option><option value="SHA">上海</option><option value="SJW">石家庄</option></select></div>
+    <div class="field"><label for="to">目的地</label><select id="to"><option value="WXS">江苏·无锡</option><option value="SHA">上海</option><option value="SZX">广东·深圳</option><option value="URC">新疆·乌鲁木齐</option></select></div>
+    <button class="btn pri" id="search">规划运输方案</button>
+  </section>
+  <main class="layout">
+    <div>
+      <section class="card">
+        <div class="card-hd"><h2>路线全景 · 选中方案实时联动</h2><span class="spacer"></span><small id="mapCaption">选方案后查看经过的网点和运输方式</small></div>
+        <div class="map-wrap"><svg id="map" class="route-map" viewBox="0 0 860 440" role="img" aria-label="运输路线示意图"></svg></div>
+        <div class="legend"><span><i style="border-color:#237f79"></i>公路</span><span><i style="border-color:#e95f2b;border-style:dashed"></i>航空</span><span><i style="border-color:#bd811a;border-style:dotted"></i>铁路</span><span><i style="border-color:#2879b8;border-style:dashed"></i>海运/国际联运</span><span>🚚 货车　✈️ 航段　🚆 铁路</span></div>
+        <div class="journeys" id="journeys"></div>
+      </section>
+      <section class="card lower">
+        <div class="card-hd"><h2>所选运输方案 · 作业步骤</h2><span class="spacer"></span><small id="routeTime">教学估算</small></div>
+        <div class="steps" id="steps"></div>
+        <div class="footnote">地图为教学示意，不是导航图；距离、时间、燃油与费用均为演示估算。选择“开始运输演示”会驱动画面中的车辆沿线路移动，不会更改原 TMS 订单/库存。</div>
+      </section>
+    </div>
+    <aside class="side">
+      <section class="card"><div class="card-hd"><h2>运单与线路详情</h2></div><div class="info" id="routeInfo"></div></section>
+      <section class="card"><div class="card-hd"><h2>车辆状态</h2><span class="spacer"></span><small>来自本机存档 / 示例值</small></div><div class="info"><div class="vehicle-list" id="vehicles"></div><div class="notice warning">油量、里程数是演示监控值，不是车辆传感器数据；实际项目需接入 GPS/车载终端。车辆行驶/休息状态以模拟任务为准。</div></div></section>
+      <section class="card"><div class="card-hd"><h2>驾驶员状态</h2></div><div class="info" id="workers"></div><div class="footnote">健康/疲劳状态为教学示例，不属于医疗判断；实务需获得授权并使用合规的排班与安全数据。</div></section>
+    </aside>
+  </main>
+  <section class="card lower"><div class="card-hd"><h2>网络扩展能力 · 铁路 / 海运 / 国际</h2><span class="spacer"></span><small>按货量、时效和目的地选择</small></div><div class="expansion">
+    <div class="expand-card"><span class="emoji">🚆</span><b>铁路联运</b><p>适合稳定大批量、中长距离货物；保定可通过公路短驳接入铁路货站，适合降低长途干线成本。</p><span class="tag">可规划：公路 + 铁路 + 末端配送</span></div>
+    <div class="expand-card"><span class="emoji">🚢</span><b>海运联运</b><p>无锡为内陆目的地，海运需接上海等港口再转公路/铁路；适合大批量、非紧急货物，不是保定—无锡的默认优选。</p><span class="tag">可规划：公路/铁路 + 港口 + 海运 + 末端</span></div>
+    <div class="expand-card"><span class="emoji">🌐</span><b>国际物流</b><p>可扩展出口报关、国际干线、目的国清关和末端配送节点；正式业务还需航线、关务、贸易条款与合规数据。</p><span class="tag">可规划：国内集货 + 国际干线 + 清关 + 配送</span></div>
+  </div></section>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  'use strict';
+  var state=null; try{state=JSON.parse(localStorage.getItem('bdvtc_tms_v1')||'null')}catch(e){}
+  var fleet=(state&&Array.isArray(state.fleet)&&state.fleet.length)?state.fleet:[];
+  var shipments=(state&&Array.isArray(state.shipments))?state.shipments:[];
+  var fromSel=document.getElementById('from'), toSel=document.getElementById('to');
+  var chosen=0, animTimer=null, moving=false, routes=[];
+  var cities={BDS:{n:'保定',x:170,y:238},SJW:{n:'石家庄正定',x:285,y:182},BJS:{n:'北京',x:330,y:92},TSN:{n:'天津',x:395,y:126},SHA:{n:'上海',x:694,y:303},WXS:{n:'无锡',x:633,y:248},CGO:{n:'郑州',x:418,y:242},XUZ:{n:'徐州',x:525,y:202},SZX:{n:'深圳',x:670,y:380},URC:{n:'乌鲁木齐',x:100,y:110}};
+  var opts={
+    BDS:{roadKm:1040,roadH:17,airKm:970,railKm:1120}, BJS:{roadKm:1120,roadH:18,airKm:1020,railKm:1200},
+    SHA:{roadKm:0,roadH:0,airKm:0,railKm:0}, SJW:{roadKm:1040,roadH:17,airKm:0,railKm:0},
+    SZX:{roadKm:2180,roadH:36,airKm:1850,railKm:2200}, URC:{roadKm:2800,roadH:48,airKm:2400,railKm:3200}
+  };
+  function city(id){return cities[id]||{n:id,x:500,y:250}}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2600)}
+  function dist(a,b){return (opts[a]&&opts[a].roadKm)||Math.max(360,Math.round(Math.abs(city(a).x-city(b).x)*5.5))}
+  function makeRoutes(a,b){
+    var special=a==='BDS'&&b==='WXS';
+    var km=dist(a,b), hrs=(opts[a]&&opts[a].roadH)||Math.max(10,Math.round(km/62+7));
+    var list=[{id:'road',name:'公路直达',badge:'门到门',km:km,time:hrs,cost:Math.round(420+km*6.8),co2:Math.round(km*.62),nodes:[{id:a,label:city(a).n,kind:'hub'},{id:b,label:city(b).n,kind:'hub'}],modes:['road'],note:'整车或零担按货量选择；线路里程为教学估算。'}];
+    if(special){
+      list.push({id:'air',name:'公路 + 航空 + 配送',badge:'时效优先',km:1170,time:9,cost:4560,co2:820,nodes:[{id:'BDS',label:'保定中心仓',kind:'hub'},{id:'SJW',label:'石家庄正定机场',kind:'airport'},{id:'SHA',label:'上海浦东/虹桥',kind:'airport'},{id:'WXS',label:'无锡末端配送',kind:'hub'}],modes:['road','air','road'],note:'保定短驳至石家庄正定起飞；落地上海后公路配送到无锡。无锡机场未在当前示例数据中配置，因此此方案经上海机场衔接。'});
+      list.push({id:'rail',name:'公路 + 铁路 + 配送',badge:'大批量可选',km:1120,time:27,cost:2860,co2:390,nodes:[{id:'BDS',label:'保定中心仓',kind:'hub'},{id:'SJW',label:'石家庄货运站',kind:'train'},{id:'XUZ',label:'徐州铁路枢纽',kind:'train'},{id:'WXS',label:'无锡末端配送',kind:'hub'}],modes:['road','rail','road'],note:'公路短驳接铁路干线，抵达区域货站后再配送；班列/站点均为教学示意，非实时铁路运单。'});
+    } else {
+      var airKm=(opts[a]&&opts[a].airKm)||Math.round(km*.88);
+      list.push({id:'air',name:'公路 + 航空 + 配送',badge:'时效优先',km:Math.round(airKm+230),time:Math.max(7,Math.round(airKm/620+6)),cost:Math.round(1250+airKm*1.35),co2:Math.round(airKm*.95),nodes:[{id:a,label:city(a).n+'集货',kind:'hub'},{id:'SJW',label:'石家庄正定机场',kind:'airport'},{id:b,label:city(b).n+'机场/末端',kind:'airport'}],modes:['road','air','road'],note:'出发机场和落地机场需按货物温控能力、机场可达性进一步确认。'});
+      list.push({id:'rail',name:'公路 + 铁路 + 配送',badge:'大批量可选',km:Math.round(km*1.08),time:Math.max(22,Math.round(hrs*1.6)),cost:Math.round(700+km*2.15),co2:Math.round(km*.36),nodes:[{id:a,label:city(a).n+'货站',kind:'hub'},{id:'CGO',label:'区域铁路枢纽',kind:'train'},{id:b,label:city(b).n+'末端配送',kind:'hub'}],modes:['road','rail','road'],note:'铁路干线运输适合大批量；实际需要匹配货站、班列时刻和两端短驳。'});
+    }
+    if(b==='SZX'||b==='URC') list.push({id:'sea',name:'铁路/公路 + 海运联运',badge:'扩展演示',km:Math.round(km*1.45),time:Math.round(hrs*2.8),cost:Math.round(1700+km*1.3),co2:Math.round(km*.42),nodes:[{id:a,label:city(a).n+'集货',kind:'hub'},{id:'SHA',label:'上海港/国际枢纽',kind:'port'},{id:b,label:city(b).n+'目的端',kind:'hub'}],modes:['road','sea','road'],note:'海运用于连接港口；内陆起讫点仍要公路/铁路接驳。路线为概念演示，不是可订舱报价。'});
+    return list;
+  }
+  function renderMap(route){
+    var svg=document.getElementById('map');
+    var defs='<defs><marker id="arrowRoad" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#237f79"/></marker><marker id="arrowAir" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#e95f2b"/></marker><filter id="soft"><feGaussianBlur stdDeviation="3"/></filter></defs>';
+    var geo='<path d="M80 320 Q175 286 250 230 T430 244 Q510 160 575 210 T750 315" fill="none" stroke="#d7e5df" stroke-width="34" opacity=".55"/><path d="M80 135 Q220 80 350 145 T575 180" fill="none" stroke="#dbe6ef" stroke-width="22" opacity=".5"/><text x="45" y="410" fill="#96a8ae" font-size="11">华北</text><text x="710" y="410" fill="#96a8ae" font-size="11">华东 / 华南</text>';
+    var nodes=route.nodes, paths='', labels='', points=[];
+    nodes.forEach(function(n){points.push(city(n.id))});
+    for(var i=0;i<points.length-1;i++){
+      var p=points[i],q=points[i+1],mode=route.modes[Math.min(i,route.modes.length-1)];
+      var cls=mode==='air'?'air':mode==='rail'?'rail':mode==='sea'?'sea':'road';
+      var curve=(p.y+q.y)/2-(i%2?34:-24);
+      paths+='<path id="seg'+i+'" class="leg '+cls+'" d="M'+p.x+' '+p.y+' Q'+((p.x+q.x)/2)+' '+curve+' '+q.x+' '+q.y+'" '+(i===0?'marker-end="url(#arrowRoad)"':'')+'/>';
+    }
+    nodes.forEach(function(n,i){var p=points[i],cls=n.kind==='airport'?'airport':n.kind==='train'?'train':'major';labels+='<g><circle class="node '+cls+'" cx="'+p.x+'" cy="'+p.y+'" r="17"/><text class="city" x="'+p.x+'" y="'+(p.y+36)+'" text-anchor="middle">'+esc(n.label)+'</text><text class="sub" x="'+p.x+'" y="'+(p.y+51)+'" text-anchor="middle">'+(n.kind==='airport'?'✈ 机场':n.kind==='train'?'🚆 铁路枢纽':n.kind==='port'?'⚓ 港口':'网点')+'</text></g>'});
+    var marker=route.id==='rail'?'🚆':route.id==='air'?'✈':route.id==='sea'?'🚢':'🚚';
+    var start=points[0],end=points[points.length-1];
+    var movingDot='<g id="movingVehicle" transform="translate('+start.x+' '+start.y+')"><circle r="15" fill="#fff" opacity=".9" filter="url(#soft)"/><circle r="12" class="truck-dot"/><text id="vehicleGlyph" text-anchor="middle" y="5" font-size="14">'+marker+'</text></g>';
+    svg.innerHTML=defs+geo+paths+labels+movingDot+'<text x="830" y="425" text-anchor="end" font-size="10" fill="#90a1a8">路线示意 · 估算里程</text>';
+    document.getElementById('mapCaption').textContent=route.nodes.map(function(n){return n.label}).join(' → ');
+    if(moving) animateMarker(route);
+  }
+  function animateMarker(route){
+    if(animTimer)clearInterval(animTimer); moving=true;
+    var nodes=route.nodes.map(function(n){return city(n.id)}), seg=0,t=0;
+    var glyph=route.id==='rail'?'🚆':route.id==='air'?'✈':route.id==='sea'?'🚢':'🚚';
+    document.getElementById('vehicleGlyph').textContent=glyph;
+    animTimer=setInterval(function(){
+      t+=.018;if(t>=1){t=0;seg++;if(seg>=nodes.length-1){clearInterval(animTimer);animTimer=null;moving=false;toast('到达 '+route.nodes[route.nodes.length-1].label+' · 演示完成');return}}
+      var p=nodes[seg],q=nodes[seg+1],curve=(p.y+q.y)/2-(seg%2?34:-24),u=t;
+      var x=(1-u)*(1-u)*p.x+2*(1-u)*u*((p.x+q.x)/2)+u*u*q.x;
+      var y=(1-u)*(1-u)*p.y+2*(1-u)*u*curve+u*u*q.y;
+      var m=document.getElementById('movingVehicle');if(m)m.setAttribute('transform','translate('+x+' '+y+')');
+    },36);
+  }
+  function renderCards(){
+    var host=document.getElementById('journeys');
+    host.innerHTML=routes.map(function(r,i){return '<button class="journey '+(i===chosen?'on':'')+'" data-route="'+i+'"><span class="recommend">'+esc(r.badge)+'</span><b>'+esc(r.name)+'</b><div class="meta">约 '+r.km.toLocaleString()+' km · '+r.time+' 小时 · '+Math.ceil(r.time/20)+' 天内</div><div class="price">¥'+r.cost.toLocaleString()+'</div><div class="meta">估算排放 '+r.co2+' kg CO₂</div></button>'}).join('');
+    host.querySelectorAll('[data-route]').forEach(function(b){b.onclick=function(){chosen=+b.dataset.route;moving=false;if(animTimer)clearInterval(animTimer);renderCards();renderSelected()}})
+  }
+  function renderSteps(r){
+    document.getElementById('steps').innerHTML=r.nodes.map(function(n,i){var desc=i===0?'起运':i===r.nodes.length-1?'目的地':(r.modes[i-1]==='air'?'航空转运':r.modes[i-1]==='rail'?'铁路干线':'中转网点');return '<div class="step"><span class="bubble">'+(i+1)+'</span><b>'+esc(n.label)+'</b><small>'+desc+'</small></div>'}).join('');
+    document.getElementById('routeTime').textContent='约 '+r.time+' 小时 · 估算 '+Math.ceil(r.time/20)+' 天';
+  }
+  function vehicleRows(r){
+    var assigned=fleet.filter(function(v){return v.status==='idle'});
+    if(!assigned.length) assigned=[{plate:'冀F·演示01',len:'9.6',cold:false,status:'idle',name:'9.6 米厢车（示例）'},{plate:'冀F·冷链01',len:'7.2',cold:true,status:'idle',name:'7.2 米冷藏车（示例）'}];
+    return assigned.slice(0,4).map(function(v,i){var len=v.len||'9.6',running=moving&&i===0;var lph=Number(len)>=13?32:Number(len)>=9?26:Number(len)>=7?20:12;var fuel=running?Math.max(18,Math.round(82-(r.km/1000)*lph/2)):82;var status=running?'行驶中':(v.status==='transit'?'在途':'休息/待命');return '<div class="vehicle"><div class="vehicle-icon">🚚</div><div><b>'+esc(v.plate||'示例车辆')+' · '+esc(v.name||len+' 米厢车')+'</b><small>'+len+' 米 · '+(v.cold?'冷藏车':'常温车')+' · 油量估算 '+fuel+'%</small></div><span class="status '+(running||v.status==='transit'?'run':'rest')+'">'+status+'</span></div>'}).join('');
+  }
+  function renderSelected(){
+    var r=routes[chosen];if(!r)return;renderMap(r);renderSteps(r);
+    document.getElementById('routeInfo').innerHTML='<div class="kv"><span>运输方案</span><b>'+esc(r.name)+'</b></div><div class="kv"><span>运输链路</span><b>'+r.nodes.map(function(n){return esc(n.label)}).join(' → ')+'</b></div><div class="kv"><span>运输方式</span><b>'+r.modes.map(function(m){return {road:'公路',air:'航空',rail:'铁路',sea:'海运'}[m]}).join(' + ')+'</b></div><div class="kv"><span>估算里程</span><b>'+r.km.toLocaleString()+' km</b></div><div class="kv"><span>预计时效</span><b>'+r.time+' 小时</b></div><div class="kv"><span>预估费用</span><b>¥'+r.cost.toLocaleString()+'</b></div><div class="kv"><span>碳排估算</span><b>'+r.co2+' kg CO₂</b></div><div class="notice">'+esc(r.note)+'</div><button id="runTrip" class="btn pri" style="width:100%;margin-top:11px">'+(moving?'运输演示进行中…':'▶ 开始运输演示')+'</button>';
+    document.getElementById('runTrip').onclick=function(){if(moving){toast('当前路线演示正在运行');return}renderMap(r);animateMarker(r);document.getElementById('runTrip').textContent='运输演示进行中…';toast('车辆按选中路线出发：'+r.name)};
+    document.getElementById('vehicles').innerHTML=vehicleRows(r);
+    document.getElementById('workers').innerHTML=['张师傅 · 主驾','李师傅 · 副驾'].map(function(n,i){var on=moving&&i===0;return '<div class="worker"><div class="avatar">👷</div><div><b>'+n+'</b><small>'+(on?'当前任务 · '+r.name:'待命/休息 · 可调度')+'</small></div><span class="health">'+(on?'疲劳监测正常':'状态正常')+'</span></div>'}).join('')+'<div class="notice">驾驶员状态为模拟演示：实际运行可接入排班、驾驶时长和疲劳提醒数据，不能凭空推断健康状况。</div>';
+  }
+  function plan(){var a=fromSel.value,b=toSel.value;if(a===b){toast('起点和目的地不能相同');return}document.getElementById('routeName').textContent=city(a).n+' → '+city(b).n;routes=makeRoutes(a,b);chosen=0;moving=false;if(animTimer)clearInterval(animTimer);renderCards();renderSelected()}
+  document.getElementById('search').onclick=plan;
+  fromSel.onchange=plan;toSel.onchange=plan;
+  if(state){document.getElementById('dataState').textContent='已读本机存档';document.getElementById('dataState').style.color='#147f78'}
+  var last=shipments.filter(function(s){return s.status==='transit'}).slice(-1)[0];
+  if(last){document.getElementById('mapCaption').textContent='发现本机在途运单 '+(last.id||'')+' · 以下线路为选择的规划演示'}
+  plan();
+})();
+</script>
+</body>
+</html>
